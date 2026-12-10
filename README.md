@@ -11,7 +11,7 @@ Site estático, sem dependências nem etapa de build. Sirva esta pasta com qualq
 - `index.html`: conteúdo semântico, navegação, cenários, formulário e rodapé.
 - `assets/css/style.css`: tokens, fontes locais, palco, seções e fallback sem animação.
 - `assets/js/main.js`: menu, mensagens do WhatsApp, troca de cenário por rolagem, revelações e formulário.
-- `assets/img`: fotos WebP derivadas do Instagram (rostos de crianças desfocados, sem debutante identificável), logo rosa fornecida por Bruno em 24/11/2026 e marca BL original.
+- `assets/img`: fotos WebP derivadas das fotos enviadas pela Nick Festas em 10/12/2026 (`preparar-imagens-cliente.py`; rosto real no boneco de papelão desfocado), logo rosa fornecida por Bruno em 24/11/2026 e marca BL original.
 - `assets/fonts`: Bodoni Moda, Manrope e Pinyon Script (licença OFL), auto-hospedadas.
 
 ## Experiência
@@ -22,6 +22,6 @@ O formulário só prepara uma mensagem para o WhatsApp da bio, (48) 99158-5879. 
 
 ## Fontes e limites
 
-Fotos: publicações De5Jk8IFfWv, De5LzsVFb7V, DgDcuHtFdYk, DeeuydalYO4, DeesnLUlUsh, DgGmNYNFRzi, DgEfGsTFSTE, DcoBu0tlUls e Dcgu4KGFe30 do perfil. Nada foi gerado por IA. Textos: bio e legendas do perfil. Sem preços, pacotes, depoimentos, capacidade ou endereço, que ainda não foram confirmados.
+Fotos: enviadas pela Nick Festas em 10/12/2026 (até a versão 0.1.1, a prévia usava fotos do perfil do Instagram). Duas fotos de lembrancinhas trazem crédito de Ana Bona Fotografia. Nada foi gerado por IA. Textos: bio e legendas do perfil. Sem preços, pacotes, depoimentos, capacidade ou endereço, que ainda não foram confirmados.
 
 Antes de uma versão oficial: autorização de uso das fotos e créditos dos fotógrafos, fotos de casamentos, formaturas, chá de bebê e dos doces, e validação dos textos pela Nick Festas. O monograma BL identifica esta prévia; a versão final segue o acordo de autoria.

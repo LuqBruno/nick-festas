@@ -61,6 +61,33 @@ const steps = doc.querySelector('[data-steps]');
 whenVisible(steps, () => steps.classList.add('is-on'), 0.4);
 doc.querySelectorAll('.detail').forEach((d) => whenVisible(d, () => d.classList.add('is-in'), 0.2));
 
+const favors = doc.querySelector('[data-favors]');
+if (favors) {
+  [...favors.children].forEach((li, i) => li.style.setProperty('--d', `${i * 140}ms`));
+  whenVisible(favors, () => favors.classList.add('is-on'), 0.15);
+}
+
+/* ---------- Doces e salgados: fotos em velocidades diferentes e selo que gira com a rolagem ---------- */
+const treats = doc.querySelector('[data-treats]');
+if (treats && !reduceMQ.matches && 'IntersectionObserver' in window) {
+  const plates = [...treats.querySelectorAll('[data-drift]')];
+  const stamp = treats.querySelector('[data-stamp]');
+  let near = false, tick = 0;
+  const paint = () => {
+    tick = 0;
+    const r = treats.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = clamp((vh - r.top) / (vh + r.height)) - 0.5; // -0,5 entrando, +0,5 saindo
+    const amp = Math.min(70, window.innerWidth * 0.06);
+    plates.forEach((el) => el.style.setProperty('--drift', (Number(el.dataset.drift) * p * amp).toFixed(1)));
+    if (stamp) stamp.style.setProperty('--turn', `${(p * 160).toFixed(1)}deg`);
+  };
+  const ask = () => { if (near && !tick) tick = requestAnimationFrame(paint); };
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; ask(); }, { rootMargin: '20% 0px' }).observe(treats);
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+}
+
 const orcamento = doc.getElementById('orcamento');
 if (orcamento && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => root.classList.toggle('form-in', e.isIntersecting), { threshold: 0.15 }).observe(orcamento);
